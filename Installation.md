@@ -68,6 +68,7 @@ All logic lives in the local `AgentsMonitorKit` Swift package. The app target is
 ```bash
 brew uninstall --cask agents-monitor     # or: rm -rf /Applications/AgentsMonitor.app
 defaults delete com.roy.agentsmonitor    # optional: forget settings and accounts
+rm -rf ~/Library/Application\ Support/AgentsMonitor   # optional: usage history behind the graphs
 ```
 
 Also remove it from **System Settings → General → Login Items** if you enabled Start at login.

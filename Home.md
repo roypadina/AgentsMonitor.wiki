@@ -11,7 +11,7 @@ brew install --cask roypadina/tap/agents-monitor
 - **[Installation](Installation)**: Homebrew, release zip, quarantine and Gatekeeper, build from source, update, uninstall.
 - **[Accounts](Accounts)**: local Claude Code and Codex accounts, remote accounts, config dirs, naming.
 - **[Alerts](Alerts)**: desktop, ntfy and toast sinks, thresholds, de-dupe and re-arm, auth alerts.
-- **[How it works](How-it-works)**: polling, shared usage cache, no token refresh, keychain reads without prompts.
+- **[How it works](How-it-works)**: polling, shared usage cache, usage history and graphs, no token refresh, keychain reads without prompts.
 - **[Troubleshooting](Troubleshooting)**: card messages, logs, expired tokens, 429s.
 - **[FAQ](FAQ)**: safety, privacy, why it is not notarized, common questions.
 
@@ -22,6 +22,8 @@ Per account, straight from the provider's own usage endpoint (the same data behi
 - **Session** (5-hour window), **Week**, and model-scoped weekly limits such as **Week · Fable**. Any new limit bucket renders automatically.
 - **Extra-usage spend this month** (Claude accounts only).
 - A progress bar colored by severity (green, orange, red), a pacing tick showing where an even burn rate would put you right now, and a "resets in" countdown.
+- **Usage graphs**: the chart button turns a card over to show each limit over the last 24 hours, 7 days or 30 days, plus a "full in ~Xh at this pace" warning under any limit that will run out before it resets.
+- **Account-switch markers** from an account-pooling script such as ccpool, when it writes `~/.local/state/claude-pool/events.jsonl`.
 - A configurable menu bar label: the worst percent across accounts, per-account values, and a usage dot per account.
 
 Requires **macOS 14 or newer**. No Dock icon, no main window, no third-party dependencies.

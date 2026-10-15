@@ -41,6 +41,16 @@ Decoding is tolerant: every field is optional, a missing key degrades instead of
 
 The tick on each bar marks where you would be if you burned the limit evenly across its window (elapsed time divided by window length). A bar left of the tick means you are under pace; right of it means you will likely hit the limit before the reset.
 
+## Usage history and graphs
+
+Every successful poll appends one line per account to `~/Library/Application Support/AgentsMonitor/history.jsonl`: the time, the account id, each limit's percent keyed by its label (`Session`, `Week`, `Week · Fable`, ...) and the spend so far. At most one line per account every 2 minutes, whatever the poll interval. Lines older than 90 days are dropped at launch; the last 30 days are kept in memory for the graphs.
+
+The graph side of a card draws those samples in the bar's color. The "full in ~Xh at this pace" warning takes the rise over the last fifth of the window (one hour of a session, about 33 hours of a week), counting only samples since the window last reset, and shows only when that pace runs the limit out before it resets.
+
+## Account-switch markers
+
+If `~/.local/state/claude-pool/events.jsonl` exists (written by an account-pooling script such as ccpool), each line is one switch, park (no account free) or paid-usage fallback, with every account's numbers at that moment. Accounts are matched by config directory. Switches show as dashed markers on the graphs, "no free account" moments as red ones, and the last five under the cards. The file is read only when it changes.
+
 ## Why ad-hoc signed
 
 Notarization needs a paid Apple Developer ID. Ad-hoc signing is free and enough to run locally, at the cost of the first-launch Gatekeeper dialog. See [Installation](Installation#quarantine-and-gatekeeper).
