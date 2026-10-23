@@ -14,6 +14,7 @@ brew install --cask roypadina/tap/agents-monitor
 - **[How it works](How-it-works)**: polling, shared usage cache, usage history and graphs, no token refresh, keychain reads without prompts.
 - **[Troubleshooting](Troubleshooting)**: card messages, logs, expired tokens, 429s.
 - **[FAQ](FAQ)**: safety, privacy, why it is not notarized, common questions.
+- **[Feature requests and contributing](Feature-requests-and-contributing)**: how to ask, supporters first, PR rules.
 
 ## What it shows
 

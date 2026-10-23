@@ -8,6 +8,7 @@
 - [Troubleshooting](Troubleshooting)
 - [Privacy](Privacy)
 - [FAQ](FAQ)
+- [Feature requests and contributing](Feature-requests-and-contributing)
 
 ---
 
