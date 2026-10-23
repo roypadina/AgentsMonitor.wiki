@@ -23,7 +23,6 @@ Per account, straight from the provider's own usage endpoint (the same data behi
 - **Extra-usage spend this month** (Claude accounts only).
 - A progress bar colored by severity (green, orange, red), a pacing tick showing where an even burn rate would put you right now, and a "resets in" countdown.
 - **Usage graphs**: the chart button turns a card over to show each limit over the last 24 hours, 7 days or 30 days, plus a "full in ~Xh at this pace" warning under any limit that will run out before it resets.
-- **Account-switch markers** from an account-pooling script such as ccpool, when it writes `~/.local/state/claude-pool/events.jsonl`.
 - A configurable menu bar label: the worst percent across accounts, per-account values, and a usage dot per account.
 
 Requires **macOS 14 Sonoma or later** · Apple Silicon and Intel (universal binary). No Dock icon, no main window, no third-party dependencies.

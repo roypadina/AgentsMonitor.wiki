@@ -6,6 +6,7 @@
 - [Alerts](Alerts)
 - [How it works](How-it-works)
 - [Troubleshooting](Troubleshooting)
+- [Privacy](Privacy)
 - [FAQ](FAQ)
 
 ---

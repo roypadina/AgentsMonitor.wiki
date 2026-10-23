@@ -10,13 +10,13 @@ Settings → General offers 30s, 1m, 3m, 5m and 10m, and the default is **180 se
 
 ## Shared usage cache
 
-For local Claude accounts, reads go through a small shared file per config dir:
+For local Claude accounts, reads go through a small cache file per config dir:
 
 ```
-~/.cache/claude-pool/<config-dir-name>.usage.json
+~/Library/Caches/<bundle id>/<config-dir-name>.usage.json
 ```
 
-It holds the last raw response, its fetch time, and a `throttled_until` time. A response younger than **180 seconds** is reused instead of fetched, and a 429 parks every reader of that file until `Retry-After` has passed. This keeps Agents Monitor and any other local tool polling the same account (for example a usage script run by several terminal sessions) from multiplying requests and lengthening the 429 window. A lock file stops simultaneous fetches. Any other tool writing this file must keep the same format.
+It holds the last raw response, its fetch time, and a `throttled_until` time. A response younger than **180 seconds** is reused instead of fetched, and a 429 parks every reader of that file until `Retry-After` has passed. This keeps repeated polls from multiplying requests and lengthening the 429 window. A lock file stops simultaneous fetches.
 
 ## No token refresh for local accounts
 
@@ -46,10 +46,6 @@ The tick on each bar marks where you would be if you burned the limit evenly acr
 Every successful poll appends one line per account to `~/Library/Application Support/AgentsMonitor/history.jsonl`: the time, the account id, each limit's percent keyed by its label (`Session`, `Week`, `Week · Fable`, ...) and the spend so far. At most one line per account every 2 minutes, whatever the poll interval. Lines older than 90 days are dropped at launch; the last 30 days are kept in memory for the graphs.
 
 The graph side of a card draws those samples in the bar's color. The "full in ~Xh at this pace" warning takes the rise over the last fifth of the window (one hour of a session, about 33 hours of a week), counting only samples since the window last reset, and shows only when that pace runs the limit out before it resets.
-
-## Account-switch markers
-
-If `~/.local/state/claude-pool/events.jsonl` exists (written by an account-pooling script such as ccpool), each line is one switch, park (no account free) or paid-usage fallback, with every account's numbers at that moment. Accounts are matched by config directory. Switches show as dashed markers on the graphs, "no free account" moments as red ones, and the last five under the cards. The file is read only when it changes.
 
 ## Why ad-hoc signed
 
