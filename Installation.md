@@ -1,6 +1,6 @@
 # Installation
 
-Requires **macOS 14 (Sonoma) or newer**. No admin rights needed.
+Requires **macOS 14 Sonoma or later** · Apple Silicon and Intel (universal binary). No admin rights needed.
 
 ## Homebrew (recommended)
 
@@ -33,7 +33,7 @@ xattr -dr com.apple.quarantine "/Applications/AgentsMonitor.app"
 open /Applications/AgentsMonitor.app
 ```
 
-Right-click the app → **Open** also works, as long as you click Open and not Move to Trash. A copy you build yourself is not prompted.
+On macOS 15 and later, right-click → Open no longer works: use **System Settings → Privacy & Security → Open Anyway**. Never click Move to Trash. A copy you build yourself is not prompted.
 
 If the app does vanish, only the bundle is lost. Accounts, settings and alert history live in `defaults`, so reinstalling restores everything.
 

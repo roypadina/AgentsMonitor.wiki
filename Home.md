@@ -26,7 +26,7 @@ Per account, straight from the provider's own usage endpoint (the same data behi
 - **Account-switch markers** from an account-pooling script such as ccpool, when it writes `~/.local/state/claude-pool/events.jsonl`.
 - A configurable menu bar label: the worst percent across accounts, per-account values, and a usage dot per account.
 
-Requires **macOS 14 or newer**. No Dock icon, no main window, no third-party dependencies.
+Requires **macOS 14 Sonoma or later** · Apple Silicon and Intel (universal binary). No Dock icon, no main window, no third-party dependencies.
 
 ## Quick start
 
