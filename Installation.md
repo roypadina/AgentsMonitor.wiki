@@ -24,7 +24,7 @@ Download `AgentsMonitor.zip` from the [Releases page](https://github.com/roypadi
 
 ## Quarantine and Gatekeeper
 
-Agents Monitor is **ad-hoc signed, not notarized** (no paid Apple Developer ID). Homebrew no longer offers `--no-quarantine`, so the app arrives quarantined, and launching it that way shows a Gatekeeper dialog whose **default button is "Move to Trash"**. Answer it by reflex and the app is deleted from `/Applications`.
+Agents Monitor releases are **self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway)** (no paid Apple Developer ID). Homebrew no longer offers `--no-quarantine`, so the app arrives quarantined, and launching it that way shows a Gatekeeper dialog whose **default button is "Move to Trash"**. Answer it by reflex and the app is deleted from `/Applications`.
 
 Clear the flag **before** the first launch:
 
@@ -56,7 +56,7 @@ cp -R build/Build/Products/Release/AgentsMonitor.app /Applications/
 open /Applications/AgentsMonitor.app
 ```
 
-All logic lives in the local `AgentsMonitorKit` Swift package. The app target is a thin SwiftUI `MenuBarExtra`. Because the app is ad-hoc signed, its signature changes on every rebuild, so Gatekeeper and keychain "Always Allow" choices can reset after each build.
+All logic lives in the local `AgentsMonitorKit` Swift package. The app target is a thin SwiftUI `MenuBarExtra`. A local build is signed ad hoc unless you set your own identity, so its signature changes on every rebuild, so Gatekeeper and keychain "Always Allow" choices can reset after each build.
 
 ## Updating
 

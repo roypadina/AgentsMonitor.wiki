@@ -8,7 +8,7 @@ It reads another app's keychain item and calls undocumented endpoints, so the qu
 - The only network calls are to the providers' usage endpoints and your own ntfy server, if configured. No analytics, no telemetry.
 - It never refreshes a local account's token. See [How it works](How-it-works#no-token-refresh-for-local-accounts).
 - Remote credentials are stored in a device-only keychain item, never in `UserDefaults`, never logged.
-- It is ad-hoc signed, not notarized, and not sandboxed. See [Installation](Installation#quarantine-and-gatekeeper).
+- Releases are self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway); the app is not sandboxed. See [Installation](Installation#quarantine-and-gatekeeper).
 
 ## Which providers are supported?
 

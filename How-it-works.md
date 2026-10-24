@@ -26,7 +26,7 @@ Only **remote accounts**, whose credentials the app owns entirely, are refreshed
 
 ## Keychain reads without prompts
 
-An ad-hoc-signed app reading another app's keychain item normally blocks on a password prompt. Agents Monitor:
+A self-signed app reading another app's keychain item normally blocks on a password prompt. Agents Monitor:
 
 - turns keychain user interaction off, so a consent request becomes a clean failure instead of a dialog;
 - on that failure, falls back to Apple-signed `/usr/bin/security find-generic-password`, which passes the item's access check silently, with a 5-second watchdog.
@@ -47,6 +47,6 @@ Every successful poll appends one line per account to `~/Library/Application Sup
 
 The graph side of a card draws those samples in the bar's color. The "full in ~Xh at this pace" warning takes the rise over the last fifth of the window (one hour of a session, about 33 hours of a week), counting only samples since the window last reset, and shows only when that pace runs the limit out before it resets.
 
-## Why ad-hoc signed
+## Why self-signed
 
-Notarization needs a paid Apple Developer ID. Ad-hoc signing is free and enough to run locally, at the cost of the first-launch Gatekeeper dialog. See [Installation](Installation#quarantine-and-gatekeeper).
+Notarization needs a paid Apple Developer ID. Releases are self-signed with a stable identity, so permissions survive updates, at the cost of the first-launch Gatekeeper dialog. See [Installation](Installation#quarantine-and-gatekeeper).

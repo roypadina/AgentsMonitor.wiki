@@ -30,8 +30,9 @@ Toggle desktop and ntfy per account in Settings → Accounts.
 2. Pick an unguessable topic name. Anyone who knows a topic can publish to or read it, so treat it like a password. There is no registration step.
 3. Subscribe to the topic in the ntfy app (and set the server URL if you self-host).
 4. In Settings → Alerts set the **server** and **default topic**.
-5. Enable **ntfy** on the accounts that should push to your phone.
-6. Click **Send Test Alert** and confirm it arrives.
+5. Self-hosted server with a login: paste an **access token** (stored in the Keychain, sent only to the server above). Optionally add a **fallback topic URL** (a full URL such as a public ntfy.sh topic); it is used when the server errors or times out.
+6. Enable **ntfy** on the accounts that should push to your phone.
+7. Click **Send Test Alert** and confirm it arrives.
 
 ## De-dupe and re-arm
 
