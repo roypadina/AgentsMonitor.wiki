@@ -36,7 +36,7 @@ An account that is not logged in on this Mac, for example on another machine or 
    ```
 2. Settings → Accounts → **Add Remote Account…**, paste the whole JSON, **Save**. It is checked for `claudeAiOauth.accessToken` before storing.
 
-Storage is an app-owned keychain item (`AgentsMonitor-account-<uuid>`), device-only, no iCloud sync. The pasted text is never written to `UserDefaults` and never logged.
+Storage is a login-keychain item (`AgentsMonitor-account-<uuid>`), created through `/usr/bin/security` so updates read it without a prompt, device-only, no iCloud sync. The pasted text is never written to `UserDefaults` and never logged.
 
 **Rotation race:** if Claude Code on the source machine also refreshes that same login, one side's refresh token goes stale. The card then shows **Credentials expired** with a **Paste credentials…** button: paste a fresh copy. Remote accounts work best for machines you are not actively using.
 
