@@ -26,7 +26,7 @@ Per account, straight from the provider's own usage endpoint (the same data behi
 - **Usage graphs**: the chart button turns a card over to show each limit over the last 24 hours, 7 days or 30 days, plus a "full in ~Xh at this pace" warning under any limit that will run out before it resets.
 - A configurable menu bar label: the worst percent across accounts, per-account values, and a usage dot per account.
 
-Requires **macOS 14 Sonoma or later** · Apple Silicon and Intel (universal binary). No Dock icon, no main window, no third-party dependencies.
+Requires **macOS 14 Sonoma or later** · Apple Silicon and Intel (universal binary). No Dock icon while it idles in the menu bar, no third-party dependencies.
 
 ## Quick start
 

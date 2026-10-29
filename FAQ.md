@@ -36,7 +36,7 @@ No. Alerts fire only when a level rises within a reset window. See [Alerts](Aler
 
 ## Does it start at login?
 
-Optional: Settings → General → **Start at login**.
+Optional, and off until you turn it on: the **Open at Login** switch in the welcome window or Settings → General. Turning it off sticks.
 
 ## Where do I report a bug?
 

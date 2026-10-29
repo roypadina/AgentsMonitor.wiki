@@ -39,7 +39,7 @@ If the app does vanish, only the bundle is lost. Accounts, settings and alert hi
 
 ## First run
 
-1. There is **no Dock icon**. Look for the gauge icon in the menu bar.
+1. There is **no Dock icon** while it idles. Look for the gauge icon in the menu bar. A **welcome window** opens on first launch (once after updating from an older version too) with an **Open at Login** switch, off until you turn it on. Reopen it from Settings → About → **Welcome Guide…**. If the icon is hidden, open Agents Monitor again from Applications or Raycast: that opens Settings.
 2. Accounts are auto-discovered: `~/.claude` and `~/.claude-*` (with a matching keychain entry), `~/.codex` and `~/.codex-*` (with a readable `auth.json`). See [Accounts](Accounts).
 3. macOS asks for notification permission. Allow it for desktop alerts. ntfy and toast alerts work without it.
 4. Polling starts immediately. Cards fill in as each account's first poll completes.
@@ -71,7 +71,7 @@ defaults delete com.roy.agentsmonitor    # optional: forget settings and account
 rm -rf ~/Library/Application\ Support/AgentsMonitor   # optional: usage history behind the graphs
 ```
 
-Also remove it from **System Settings → General → Login Items** if you enabled Start at login.
+Also remove it from **System Settings → General → Login Items** if you enabled Open at Login.
 
 Remote accounts keep credentials in keychain items named `AgentsMonitor-account-<uuid>`, which `defaults delete` does not remove:
 
