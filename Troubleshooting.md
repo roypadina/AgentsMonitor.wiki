@@ -11,7 +11,9 @@
 | **Login token expired, run codex in this profile** | Codex account, two consecutive 401s. | Run `codex` with that `CODEX_HOME`. `codex login` only if that does not help. |
 | **Credentials expired** (remote, with **Paste credentials…**) | The refresh failed, often the rotation race. | Paste a fresh JSON from the source machine. See [Accounts](Accounts#remote-accounts-claude-only). |
 | **Rate limited until HH:MM** | The usage endpoint returned 429. Backoff is 3 → 6 → 12 → 15 minutes, reset by any success. | Nothing to do. If every account stays limited beyond ~15 minutes, make sure no other heavy poller uses the same token. |
-| **Last refresh failed: …** | The last poll failed, but a previous good snapshot is still shown. | Check the error text; for transport errors, check your network. |
+| **Can't reach Anthropic: timed out** (or OpenAI; also *no internet connection*, *server not found*, *connection lost*) | The usage endpoint could not be reached. | Check your network or VPN. The next poll retries by itself. |
+| **Anthropic's servers are having problems** / **didn't accept the usage check** | The endpoint answered with an error. | Nothing to do; it usually clears on a later poll. |
+| Any error line under the bars, ending **· numbers from 12 hours ago** | The last poll failed, so the card keeps the last known numbers (also across a relaunch) and says how old they are. The orange triangle in the header marks them. | Read the error text; the numbers update on the next good poll. |
 
 ## An account is missing
 
