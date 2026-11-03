@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Accounts](Accounts)
+- [OpenRouter](OpenRouter)
 - [Alerts](Alerts)
 - [How it works](How-it-works)
 - [Troubleshooting](Troubleshooting)

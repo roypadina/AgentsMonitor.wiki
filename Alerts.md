@@ -12,7 +12,7 @@ Thresholds default to **80% warning** and **95% critical** (Settings → Alerts,
 
 ## Sinks
 
-Toggle desktop and ntfy per account in Settings → Accounts.
+Toggle desktop and ntfy per account in Settings → Accounts, and for OpenRouter alerts in Settings → OpenRouter → **Delivery**.
 
 | Sink | What it does |
 |---|---|
@@ -47,6 +47,16 @@ Each (account, limit) pair remembers the last level it alerted at, keyed to the 
 ## Extra-usage alert
 
 The moment paid usage starts being consumed, you get one notification with the amount and the running monthly total. It stays quiet until spending pauses for 30 minutes. Toggle it in Settings → Alerts.
+
+## OpenRouter spend alerts
+
+Rules you add in Settings → OpenRouter → **Add Rule…** (see [OpenRouter](OpenRouter#spend-alerts)): spend over an amount, cap left below an amount or percent, or the balance below an amount. Each rule is a warning or a critical alert; untick it to pause it.
+
+- **Calendar windows** (today, this week, this month, UTC) **and caps** fire once per window, and again in the next window if still over.
+- **Rolling windows** (last hour, last 24 hours) **and the balance** fire when the value crosses the line, re-arm when it drops back (spend ages out of the window, the balance is topped up), and fire again on the next crossing.
+- A rule that is already breached when you create it fires on the next poll.
+
+Alert texts look like **OpenRouter — prod-agent** / "$5.20 spent in the last hour · over $5.00", **OpenRouter — all keys** / "$21.40 spent this week (UTC) · over $20.00", **OpenRouter — prod-agent cap** / "$1.20 of $20.00 left · below $2.00", **OpenRouter — balance** / "$8.50 left · below $10.00". They are delivered as one "OpenRouter" sender with its own **Desktop** and **ntfy** switches and topic override; toast and sound follow Settings → General.
 
 ## Auth alerts
 

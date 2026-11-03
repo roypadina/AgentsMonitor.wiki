@@ -4,6 +4,15 @@
 
 Each account is polled against its provider's own usage endpoint: Anthropic's OAuth usage endpoint (the data behind `/usage` in Claude Code) and the ChatGPT backend usage endpoint for Codex. Both are **undocumented and unsupported** by their vendors, so they can change without notice. The Claude request needs a `claude-cli/…` User-Agent, otherwise it lands in an aggressively rate-limited bucket.
 
+## OpenRouter
+
+OpenRouter keys are read from OpenRouter's documented API at `openrouter.ai/api/v1`, polled with the accounts on the same interval:
+
+- with a **management key**: `GET /keys` (every key in the workspace, paged) and `GET /credits` (the balance);
+- for each **pasted key**: `GET /key`, sent with that key itself.
+
+Today, week and month come straight from OpenRouter, on its UTC calendar. For the **last hour** and **last 24 hours** spend alerts the app keeps its own samples in `~/Library/Application Support/AgentsMonitor/openrouter-history.jsonl` (3 days kept) and takes the difference over the window. See [OpenRouter](OpenRouter).
+
 ## Polling interval
 
 Settings → General offers 30s, 1m, 3m, 5m and 10m, and the default is **180 seconds**. The 180 s minimum comes from community-measured rate-limit behavior. Each account polls independently in its own task, and a 429 backs off per account (3 → 6 → 12 → 15 minutes, holding at 15, reset by any success), so one throttled account never stalls the others.
@@ -30,7 +39,7 @@ A self-signed app reading another app's keychain item normally blocks on a passw
 
 - turns keychain user interaction off, so a consent request becomes a clean failure instead of a dialog;
 - on that failure, falls back to Apple-signed `/usr/bin/security find-generic-password`, which passes the item's access check silently, with a 5-second watchdog;
-- saves its own items (remote accounts, ntfy access token and fallback URL) with `/usr/bin/security add-generic-password`. An item the app created itself would be tied to that exact build, so every update would ask for the login password. Like Claude Code's own credentials, these items are readable through `/usr/bin/security` by any process running as you.
+- saves its own items (remote accounts, OpenRouter keys, ntfy access token and fallback URL) with `/usr/bin/security add-generic-password`. An item the app created itself would be tied to that exact build, so every update would ask for the login password. Like Claude Code's own credentials, these items are readable through `/usr/bin/security` by any process running as you.
 
 Result: no keychain password prompt, it survives rebuilds, and it works headless. Codex keeps credentials in `auth.json`, so that path needs none of this.
 

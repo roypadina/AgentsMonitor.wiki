@@ -2,6 +2,8 @@
 
 ## What the card says
 
+A compact row shows the short form of these on its second line; the full text is in its tooltip and in the expanded card.
+
 | Card shows | Meaning | Fix |
 |---|---|---|
 | **Waiting for first refresh…** | No poll has completed yet. | Wait, or click **Refresh**. |
@@ -13,6 +15,9 @@
 | **Rate limited until HH:MM** | The usage endpoint returned 429. Backoff is 3 → 6 → 12 → 15 minutes, reset by any success. | Nothing to do. If every account stays limited beyond ~15 minutes, make sure no other heavy poller uses the same token. |
 | **Can't reach Anthropic: timed out** (or OpenAI; also *no internet connection*, *server not found*, *connection lost*) | The usage endpoint could not be reached. | Check your network or VPN. The next poll retries by itself. |
 | **Anthropic's servers are having problems** / **didn't accept the usage check** | The endpoint answered with an error. | Nothing to do; it usually clears on a later poll. |
+| **OpenRouter · management key expired** / **That's not a management key** | OpenRouter refused the management key (401), or it is a regular API key (403). | Create a management key on openrouter.ai and paste it in Settings → OpenRouter → **Connect**. |
+| **Key rejected — paste a new one in Settings** (under a pasted key) | OpenRouter refused that pasted key; it was deleted or revoked. | Remove it in Settings → OpenRouter and add the new key with **Add Key…**. |
+| **Can't reach OpenRouter: timed out** (with **Try Again**) | OpenRouter could not be reached; the summary keeps the last numbers and says how old they are. | Check your network, or click **Try Again**. |
 | Any error line under the bars, ending **· numbers from 12 hours ago** | The last poll failed, so the card keeps the last known numbers (also across a relaunch) and says how old they are. The orange triangle in the header marks them. | Read the error text; the numbers update on the next good poll. |
 
 ## An account is missing

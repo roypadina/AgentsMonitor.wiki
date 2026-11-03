@@ -42,4 +42,21 @@ Storage is a login-keychain item (`AgentsMonitor-account-<uuid>`), created throu
 
 ## Per-account settings
 
-In Settings → Accounts: rename, **Desktop** and **ntfy** toggles, an optional ntfy topic override, a **Menu bar** checkbox, and remove. See [Alerts](Alerts).
+In Settings → Accounts: rename, **Desktop** and **ntfy** toggles, an optional ntfy topic override, the **Show in** pop-up (see [Placement](#placement)), and remove. See [Alerts](Alerts).
+
+## Placement
+
+Every account, every [OpenRouter](OpenRouter) key and the OpenRouter balance has a placement. Each level includes the ones below it:
+
+| Placement | Menu bar | Popover | More page |
+|---|---|---|---|
+| **Menu Bar and Popover** | yes | yes | yes |
+| **Popover** | no | yes | yes |
+| **More Page** | no | no | yes |
+| **Hidden** | no | no | no (counted in the More page footer) |
+
+Hidden items are still polled and still alert. Set an account's placement with **Show in** in Settings → Accounts, and a key's in Settings → OpenRouter or from its ⋯ menu on the More page. Accounts start in the menu bar. With at least one account on the More page, a **More** row at the bottom of the popover opens it, even without OpenRouter.
+
+## In the popover
+
+Each account is one compact row: the name, its provider badge and up to three meter chips (`5h` = Session, `7d` = Week, a model initial such as `F` = Week · Fable, `CR` = Code Review for Codex). A second line appears only when the account needs attention: a login problem, a window at warning or critical, a blocked window, or a "full in ~Xh at this pace" warning. Click a row (or its chevron) to expand it into the full card with bars, the pacing tick, countdowns and graphs; the chevron in the card's header collapses it. With one or two accounts every row starts expanded. Which rows are expanded is remembered until you quit.
