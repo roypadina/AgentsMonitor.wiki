@@ -60,7 +60,7 @@ All logic lives in the local `AgentsMonitorKit` Swift package. The app target is
 
 ## Updating
 
-- In the app (1.9.0 and later): Agents Monitor checks once a day and asks before installing a new version; tick **Automatically download and install updates** in that prompt to skip the question. Check by hand from Settings → About → **Check for Updates…**. An update installed this way needs no `xattr` step.
+- In the app (1.9.0 and later): Agents Monitor checks once a day and asks before installing a new version; tick **Automatically download and install updates** in that prompt to skip the question. Check by hand with **Check for Updates…** in the About window or Settings → About. An update installed this way needs no `xattr` step.
 - Homebrew: `brew upgrade --cask agents-monitor`
 - Manual or source: repeat the install steps. Settings and accounts live outside the app bundle.
 
