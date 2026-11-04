@@ -5,7 +5,7 @@
 It reads another app's keychain item and calls undocumented endpoints, so the questions are fair.
 
 - Open source (MIT): every line is in the repo.
-- The only network calls are to the providers' usage endpoints, `openrouter.ai` for the OpenRouter keys you add, and your own ntfy server, if configured. No analytics, no telemetry.
+- The only network calls are to the providers' usage endpoints, `openrouter.ai` for the OpenRouter keys you add, your own ntfy server, if configured, and a daily update check that downloads the release feed from github.com. No analytics, no telemetry.
 - It never refreshes a local account's token. See [How it works](How-it-works#no-token-refresh-for-local-accounts).
 - Remote credentials and OpenRouter keys are stored in device-only keychain items, never in `UserDefaults`, never logged.
 - Releases are self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway); the app is not sandboxed. See [Installation](Installation#quarantine-and-gatekeeper).
