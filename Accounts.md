@@ -8,7 +8,7 @@ Any `CLAUDE_CONFIG_DIR` already logged in to Claude Code on this Mac: `~/.claude
 
 - **Auto-discovery on first launch:** checks `~/.claude`, globs `~/.claude-*`, and adds every directory with a matching keychain entry.
 - **Add one manually:** Settings → Accounts → **+** → **Claude Code Account…** (folder picker).
-- **Naming:** from `oauthAccount.emailAddress` (or `organizationName`) in that profile's `.claude.json`, else the directory name. Rename from Settings or the popover.
+- **Naming:** from `oauthAccount.emailAddress` (or `organizationName`) in that profile's `.claude.json`, else the directory name. Rename from Settings → Accounts.
 - **Login email:** that same `oauthAccount.emailAddress` (for `~/.claude`, also looked up in `~/.claude.json`) shows next to the account name in the panel row, the account card and Settings → Accounts whenever the name is something else (after a rename), so you always see which login an account is.
 - **Tokens** are read fresh from the keychain on every poll and never refreshed. See [How it works](How-it-works#no-token-refresh-for-local-accounts).
 
