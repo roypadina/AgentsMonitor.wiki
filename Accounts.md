@@ -7,7 +7,7 @@ Agents Monitor tracks any number of accounts of either provider. There are three
 Any `CLAUDE_CONFIG_DIR` already logged in to Claude Code on this Mac: `~/.claude` by default, or `~/.claude-<name>` for extra profiles.
 
 - **Auto-discovery on first launch:** checks `~/.claude`, globs `~/.claude-*`, and adds every directory with a matching keychain entry.
-- **Add one manually:** Settings → Accounts → **Add Account → Claude Code Account…** (folder picker).
+- **Add one manually:** Settings → Accounts → **+** → **Claude Code Account…** (folder picker).
 - **Naming:** from `oauthAccount.emailAddress` (or `organizationName`) in that profile's `.claude.json`, else the directory name. Rename from Settings or the popover.
 - **Login email:** that same `oauthAccount.emailAddress` (for `~/.claude`, also looked up in `~/.claude.json`) shows next to the account name in the panel row, the account card and Settings → Accounts whenever the name is something else (after a rename), so you always see which login an account is.
 - **Tokens** are read fresh from the keychain on every poll and never refreshed. See [How it works](How-it-works#no-token-refresh-for-local-accounts).
@@ -17,7 +17,7 @@ Any `CLAUDE_CONFIG_DIR` already logged in to Claude Code on this Mac: `~/.claude
 Any `CODEX_HOME` signed in to Codex with a ChatGPT account: `~/.codex` by default, or `~/.codex-<name>`.
 
 - **Auto-discovery:** every `~/.codex*` directory with an `auth.json` holding a readable ChatGPT token becomes an account.
-- **Add one manually:** Settings → Accounts → **Add Account → Codex Account…** (folder picker).
+- **Add one manually:** Settings → Accounts → **+** → **Codex Account…** (folder picker).
 - A login holding only an API key (`auth_mode: apikey`) is skipped: there is no plan usage behind it.
 - **Naming:** the signed-in address from the stored `id_token`, else the directory name.
 - **Credentials come from the `auth.json` file, not the keychain.** Never refreshed by the app.
@@ -35,7 +35,7 @@ An account that is not logged in on this Mac, for example on another machine or 
    # Linux
    cat ~/.claude/.credentials.json
    ```
-2. Settings → Accounts → **Add Account → Remote Claude Account…**, paste the whole JSON, **Save**. It is checked for `claudeAiOauth.accessToken` before storing.
+2. Settings → Accounts → **+** → **Remote Claude Account…**, paste the whole JSON, **Save**. It is checked for `claudeAiOauth.accessToken` before storing.
 
 Storage is a login-keychain item (`AgentsMonitor-account-<uuid>`), created through `/usr/bin/security` so updates read it without a prompt, device-only, no iCloud sync. The pasted text is never written to `UserDefaults` and never logged.
 
@@ -43,7 +43,7 @@ Storage is a login-keychain item (`AgentsMonitor-account-<uuid>`), created throu
 
 ## Per-account settings
 
-In Settings → Accounts: drag rows to reorder them (or right-click → **Move Up** / **Move Down**; the menu bar and popover follow that order), rename, **Desktop** and **ntfy** toggles, an optional ntfy topic override, the **Show in** pop-up (see [Placement](#placement)), and remove. See [Alerts](Alerts).
+In Settings → Accounts: a list of your accounts with **+** (add) and **−** (remove the selected one) under it. Drag rows to reorder them (or right-click → **Move Up** / **Move Down**; the menu bar and popover follow that order). Select an account to set its **Show in** pop-up (see [Placement](#placement)), **Desktop** and **ntfy** alert switches and an optional ntfy topic override. Double-click an account, or right-click → **Rename…**, to rename it in a small sheet. See [Alerts](Alerts).
 
 ## Placement
 

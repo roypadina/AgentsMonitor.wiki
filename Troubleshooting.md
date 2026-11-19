@@ -22,7 +22,7 @@ A compact row shows the short form of these on its second line; the full text is
 
 ## An account is missing
 
-Discovery only adds a directory with usable credentials: a keychain entry for Claude, a readable ChatGPT token in `auth.json` for Codex (API-key-only logins are skipped). Add other locations with **Add Account → Claude Code Account…** or **Add Account → Codex Account…** in Settings → Accounts.
+Discovery only adds a directory with usable credentials: a keychain entry for Claude, a readable ChatGPT token in `auth.json` for Codex (API-key-only logins are skipped). Add other locations with **+** → **Claude Code Account…** or **Codex Account…** in Settings → Accounts.
 
 ## No desktop notifications
 
