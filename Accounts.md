@@ -9,6 +9,7 @@ Any `CLAUDE_CONFIG_DIR` already logged in to Claude Code on this Mac: `~/.claude
 - **Auto-discovery on first launch:** checks `~/.claude`, globs `~/.claude-*`, and adds every directory with a matching keychain entry.
 - **Add one manually:** Settings → Accounts → **Add Account → Claude Code Account…** (folder picker).
 - **Naming:** from `oauthAccount.emailAddress` (or `organizationName`) in that profile's `.claude.json`, else the directory name. Rename from Settings or the popover.
+- **Login email:** that same `oauthAccount.emailAddress` shows next to the account name in the panel row, the account card and Settings → Accounts whenever the name is something else (after a rename), so you always see which login an account is.
 - **Tokens** are read fresh from the keychain on every poll and never refreshed. See [How it works](How-it-works#no-token-refresh-for-local-accounts).
 
 ## Codex accounts
@@ -59,4 +60,4 @@ Hidden items are still polled and still alert. Set an account's placement with *
 
 ## In the popover
 
-Each account is one compact row: the name, its provider badge and up to three meter chips (`5h` = Session, `7d` = Week, a model initial such as `F` = Week · Fable, `CR` = Code Review for Codex). A second line appears only when the account needs attention: a login problem, a window at warning or critical, a blocked window, or a "full in ~Xh at this pace" warning. Click a row (or its chevron) to expand it into the full card with bars, the pacing tick, countdowns and graphs; the chevron in the card's header collapses it. With one or two accounts every row starts expanded. Which rows are expanded is remembered until you quit.
+Each account is one compact row: the name, the login email (local Claude accounts), its provider badge and up to three meter chips (`5h` = Session, `7d` = Week, a model initial such as `F` = Week · Fable, `CR` = Code Review for Codex). A second line appears only when the account needs attention: a login problem, a window at warning or critical, a blocked window, or a "full in ~Xh at this pace" warning. Click a row (or its chevron) to expand it into the full card with bars, the pacing tick, countdowns and graphs; the chevron in the card's header collapses it. With one or two accounts every row starts expanded. Which rows are expanded is remembered until you quit.
