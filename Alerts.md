@@ -60,6 +60,6 @@ Rules you add in Settings → OpenRouter → **Add Rule…** (see [OpenRouter](O
 
 Alert texts look like **OpenRouter — prod-agent** / "$5.20 spent in the last hour · over $5.00", **OpenRouter — all keys** / "$21.40 spent this week (UTC) · over $20.00", **OpenRouter — prod-agent cap** / "$1.20 of $20.00 left · below $2.00", **OpenRouter — balance** / "$8.50 left · below $10.00". They are delivered as one "OpenRouter" sender with its own **Desktop** and **ntfy** switches and topic override; the toast follows its Desktop switch and Settings → General.
 
-## Auth alerts
+## Login problems
 
-A **local account** that fails with 401 on two consecutive polls, or a **remote account** whose refresh failed, alerts once at critical and goes quiet when the account is healthy again. A single 401 is usually Claude Code rotating its own token mid-poll, so the app re-reads and retries once before counting a strike.
+Login problems never send an alert. A **local account** whose token is rejected (401), or a **remote account** whose refresh failed, shows **Login token expired** or **Credentials expired** on its row and card in the popover; see [Troubleshooting](Troubleshooting). A single 401 is usually Claude Code rotating its own token mid-poll, so the app waits 2 seconds, re-reads the token and, if it changed, retries once before showing the problem.

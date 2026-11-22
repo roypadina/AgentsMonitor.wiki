@@ -11,7 +11,7 @@ brew install --cask roypadina/tap/agents-monitor
 - **[Installation](Installation)**: Homebrew, release zip, quarantine and Gatekeeper, build from source, update, uninstall.
 - **[Accounts](Accounts)**: local Claude Code and Codex accounts, remote accounts, config dirs, naming, placement.
 - **[OpenRouter](OpenRouter)**: management key and pasted keys, the More page, spend alerts.
-- **[Alerts](Alerts)**: desktop, ntfy and toast sinks, thresholds, de-dupe and re-arm, auth alerts, OpenRouter spend alerts.
+- **[Alerts](Alerts)**: Mac (desktop + toast) and ntfy alerts per account, the Alerts master and Warning/Critical switches, thresholds, de-dupe and re-arm, OpenRouter spend alerts.
 - **[How it works](How-it-works)**: polling, shared usage cache, usage history and graphs, no token refresh, keychain reads without prompts, OpenRouter.
 - **[Troubleshooting](Troubleshooting)**: row and card messages, logs, expired tokens, 429s.
 - **[FAQ](FAQ)**: safety, privacy, why it is not notarized, common questions.
