@@ -43,7 +43,7 @@ Storage is a login-keychain item (`AgentsMonitor-account-<uuid>`), created throu
 
 ## Per-account settings
 
-In Settings → Accounts: a list of your accounts with **+** (add) and **−** (remove the selected one) under it. Drag rows to reorder them (or right-click → **Move Up** / **Move Down**; the menu bar and popover follow that order). Select an account to set its **Show in** pop-up (see [Placement](#placement)), **Desktop** and **ntfy** alert switches and an optional ntfy topic override. Double-click an account, or right-click → **Rename…**, to rename it in a small sheet. See [Alerts](Alerts).
+In Settings → Accounts: a list of your accounts with **+** (add) and **−** (remove the selected one) under it. Drag rows to reorder them (or right-click → **Move Up** / **Move Down**; the menu bar and popover follow that order). Select an account to set its **Show in** pop-up (see [Placement](#placement)), **Mac alerts** (desktop + toast) and **ntfy alerts** switches and an optional ntfy topic override. Double-click an account, or right-click → **Rename…**, to rename it in a small sheet. See [Alerts](Alerts).
 
 ## Placement
 

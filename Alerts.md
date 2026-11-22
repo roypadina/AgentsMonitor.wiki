@@ -12,13 +12,15 @@ Thresholds default to **80% warning** and **95% critical** (Settings → Alerts,
 
 ## Sinks
 
-Toggle desktop and ntfy per account in Settings → Accounts, and for OpenRouter alerts in Settings → OpenRouter → **Delivery**.
+Toggle **Mac alerts** (desktop notification + toast) and **ntfy alerts** per account in Settings → Accounts, and for OpenRouter alerts in Settings → OpenRouter → **Delivery**. So each account can have both, only one, or none.
+
+Settings → Alerts also has an **Alerts** master switch (off silences every channel for every account) and **Warning alerts** / **Critical alerts** switches that apply to all accounts and OpenRouter rules. Extra-usage alerts keep their own switch.
 
 | Sink | What it does |
 |---|---|
 | **Desktop** | Standard macOS notification with sound. Needs notification permission, otherwise it is silently dropped. Settings → Alerts shows the current authorization status. |
 | **ntfy** | JSON POST to your server (default `https://ntfy.sh`) and topic. Priority 3 for warning, 4 for critical. Each account can override the default topic. |
-| **Toast** | Floating panel at the top right with slide-and-fade and a sound, shown whichever app is frontmost. Global on/off in Settings → General. |
+| **Toast** | Floating panel at the top right with slide-and-fade and a sound, shown whichever app is frontmost. Shown for accounts with Mac alerts on; global on/off in Settings → General. |
 
 **Send Test Alert** (Settings → Alerts) pushes a synthetic warning through all three sinks.
 
@@ -56,7 +58,7 @@ Rules you add in Settings → OpenRouter → **Add Rule…** (see [OpenRouter](O
 - **Rolling windows** (last hour, last 24 hours) **and the balance** fire when the value crosses the line, re-arm when it drops back (spend ages out of the window, the balance is topped up), and fire again on the next crossing.
 - A rule that is already breached when you create it fires on the next poll.
 
-Alert texts look like **OpenRouter — prod-agent** / "$5.20 spent in the last hour · over $5.00", **OpenRouter — all keys** / "$21.40 spent this week (UTC) · over $20.00", **OpenRouter — prod-agent cap** / "$1.20 of $20.00 left · below $2.00", **OpenRouter — balance** / "$8.50 left · below $10.00". They are delivered as one "OpenRouter" sender with its own **Desktop** and **ntfy** switches and topic override; toast and sound follow Settings → General.
+Alert texts look like **OpenRouter — prod-agent** / "$5.20 spent in the last hour · over $5.00", **OpenRouter — all keys** / "$21.40 spent this week (UTC) · over $20.00", **OpenRouter — prod-agent cap** / "$1.20 of $20.00 left · below $2.00", **OpenRouter — balance** / "$8.50 left · below $10.00". They are delivered as one "OpenRouter" sender with its own **Desktop** and **ntfy** switches and topic override; the toast follows its Desktop switch and Settings → General.
 
 ## Auth alerts
 
