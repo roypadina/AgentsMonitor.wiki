@@ -41,6 +41,44 @@ Storage is a login-keychain item (`AgentsMonitor-account-<uuid>`), created throu
 
 **Rotation race:** if Claude Code on the source machine also refreshes that same login, one side's refresh token goes stale. The card then shows **Credentials expired** with a **Paste credentials…** button: paste a fresh copy. Remote accounts work best for machines you are not actively using.
 
+## Profiles that don't use `/login`
+
+A **local** account only works while Claude Code keeps that profile's `/login` login fresh in the keychain. Claude Code can also run on other kinds of credentials, and then nothing refreshes that login:
+
+- a long-lived token from `claude setup-token`, passed as `CLAUDE_CODE_OAUTH_TOKEN` (by you, a wrapper script, a launcher or an account switcher);
+- an API key (`ANTHROPIC_API_KEY`, `apiKeyHelper`) or a gateway / cloud provider (Bedrock, Vertex, a proxy).
+
+**What you see:** the account goes to **Login token expired** (or **Not logged in**) even though Claude Code works fine in that profile. Any `/login` login still in that profile's keychain item is never used or refreshed, so it expires, and some tools empty it. Logging in again only helps until it expires again.
+
+**Why the app can't just use your token:** the usage endpoint needs the `user:profile` scope. A `setup-token` only carries inference scope and is refused (`403 … scope requirement user:profile`). API keys and gateways have no plan usage at all.
+
+**What to do:**
+
+- **API key or gateway profile:** remove the account (Settings → Accounts → **−**). There are no plan limits to show.
+- **`setup-token` profile (a Pro/Max plan):** give Agents Monitor its own `/login` login for that account, as a **remote** account. Agents Monitor is then the only thing that uses and refreshes it, so it keeps working for as long as you don't revoke it. One-time setup per account, on macOS:
+
+  1. Log in from a throwaway folder in a clean environment, so the login lands in a new keychain item and not in any profile you use:
+     ```bash
+     T=$(mktemp -d "$HOME/.cache/am-login.XXXXXX")
+     env -u CLAUDE_CODE_OAUTH_TOKEN -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN \
+         -u CLAUDE_SECURESTORAGE_CONFIG_DIR CLAUDE_CONFIG_DIR="$T" claude auth login
+     ```
+     Open the sign-in link in a **private browser window**, and close every other private window first: claude.ai approves the login for whoever is already signed in there.
+  2. Check it is the right account: `grep -o '"emailAddress":"[^"]*"' "$T/.claude.json"`
+  3. Copy the credentials (this is a secret; if you use a clipboard manager, clear it from the history afterwards):
+     ```bash
+     S="Claude Code-credentials-$(printf %s "$T" | shasum -a 256 | cut -c1-8)"
+     security find-generic-password -s "$S" -w | pbcopy
+     ```
+  4. In Agents Monitor: remove the old local account for that profile, then **+** → **Remote Claude Account…**, paste, **Save**.
+  5. Delete the throwaway login so no copy is left behind, and clear the clipboard:
+     ```bash
+     security delete-generic-password -s "$S" >/dev/null; rm -rf "$T"; pbcopy </dev/null
+     ```
+
+  Don't use this login anywhere else: if another program refreshes it too, one side loses the [rotation race](#remote-accounts-claude-only) and the card asks for fresh credentials.
+- **Profiles you log in to with `/login`** need nothing: keep them as local accounts.
+
 ## Per-account settings
 
 In Settings → Accounts: a list of your accounts with **+** (add) and **−** (remove the selected one) under it. Drag rows to reorder them (or right-click → **Move Up** / **Move Down**; the menu bar and popover follow that order). Select an account to set its **Show in** pop-up (see [Placement](#placement)), **Mac alerts** (desktop + toast) and **ntfy alerts** switches and an optional ntfy topic override. Double-click an account, or right-click → **Rename…**, to rename it in a small sheet. See [Alerts](Alerts).
