@@ -39,7 +39,7 @@ A self-signed app reading another app's keychain item normally blocks on a passw
 
 - turns keychain user interaction off, so a consent request becomes a clean failure instead of a dialog;
 - on that failure, falls back to Apple-signed `/usr/bin/security find-generic-password`, which passes the item's access check silently, with a 5-second watchdog;
-- saves its own items (remote accounts, OpenRouter keys, ntfy access token and fallback URL) with `/usr/bin/security add-generic-password`. An item the app created itself would be tied to that exact build, so every update would ask for the login password. Like Claude Code's own credentials, these items are readable through `/usr/bin/security` by any process running as you.
+- saves its own items (remote accounts, OpenRouter keys, the Anthropic Admin API key, ntfy access token and fallback URL) with `/usr/bin/security add-generic-password`. An item the app created itself would be tied to that exact build, so every update would ask for the login password. Like Claude Code's own credentials, these items are readable through `/usr/bin/security` by any process running as you.
 
 Result: no keychain password prompt, it survives rebuilds, and it works headless. Codex keeps credentials in `auth.json`, so that path needs none of this.
 
