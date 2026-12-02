@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Accounts](Accounts)
 - [OpenRouter](OpenRouter)
+- [Anthropic API](Anthropic-API)
 - [Alerts](Alerts)
 - [How it works](How-it-works)
 - [Troubleshooting](Troubleshooting)

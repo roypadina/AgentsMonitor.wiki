@@ -1,6 +1,6 @@
 # Agents Monitor
 
-**Watch your coding agents' usage limits from the menu bar, before you hit them.** A native macOS menu bar app that polls the usage endpoints Claude Code and Codex use themselves, for any number of accounts of either, plus the spend of your OpenRouter API keys, and alerts you (desktop notification, in-app toast, [ntfy](https://ntfy.sh) push) before a session, weekly or spend limit runs out.
+**Watch your coding agents' usage limits from the menu bar, before you hit them.** A native macOS menu bar app that polls the usage endpoints Claude Code and Codex use themselves, for any number of accounts of either, plus the spend of your OpenRouter and Anthropic API keys, and alerts you (desktop notification, in-app toast, [ntfy](https://ntfy.sh) push) before a session, weekly or spend limit runs out.
 
 ```bash
 brew install --cask roypadina/tap/agents-monitor
@@ -11,6 +11,7 @@ brew install --cask roypadina/tap/agents-monitor
 - **[Installation](Installation)**: Homebrew, release zip, quarantine and Gatekeeper, build from source, update, uninstall.
 - **[Accounts](Accounts)**: local Claude Code and Codex accounts, remote accounts, config dirs, naming, placement.
 - **[OpenRouter](OpenRouter)**: management key and pasted keys, the More page, spend alerts.
+- **[Anthropic API](Anthropic-API)**: last 30 days of spend per API key in your Claude Console organization, from an Admin API key.
 - **[Alerts](Alerts)**: Mac (desktop + toast) and ntfy alerts per account, the Alerts master and Warning/Critical switches, thresholds, de-dupe and re-arm, OpenRouter spend alerts.
 - **[How it works](How-it-works)**: polling, shared usage cache, usage history and graphs, no token refresh, keychain reads without prompts, OpenRouter.
 - **[Troubleshooting](Troubleshooting)**: row and card messages, logs, expired tokens, 429s.
