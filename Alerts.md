@@ -24,6 +24,21 @@ Settings → Alerts also has an **Alerts** master switch (off silences every cha
 
 **Send Test Alert** (Settings → Alerts) pushes a synthetic warning through all three sinks.
 
+## Toast styles
+
+By default a limit alert's toast is a **Meter**: the % used on a bar with the alert threshold marked (80 % for a warning, 95 % for a critical alert, or your own thresholds), the limit, and when the window resets. An extra-usage alert on an account with a monthly cap shows **Paid usage** and the amount against the cap ("$212.40 of $800.00").
+
+Settings → **Alert Style** picks a style for warnings and one for critical alerts:
+
+| Style | Look |
+|---|---|
+| **Meter** | The default: a card with the bar, the big % and the reset time. |
+| **Hairline** | A flat card with the title and the alert text. |
+| **Capsule** | A one-line pill; it opens when you point at it. |
+| **Island** | A dark tab under the menu bar; it opens when you point at it. |
+
+**Preview** shows the chosen style right away; **Restore Defaults** brings the Meter back. Alerts with no numbers to draw (OpenRouter spend alerts, extra usage with no monthly cap) show as a Capsule (warning) or a Hairline (critical) even when Meter is picked. Point at a toast to keep it on screen; click it to close it. The level is always shown by a symbol and a word, never by colour alone.
+
 ## ntfy setup
 
 [ntfy](https://ntfy.sh) is a free push service; the public server needs no account.
