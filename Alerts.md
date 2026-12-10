@@ -44,7 +44,7 @@ Settings → **Alert Style** picks a style for warnings and one for critical ale
 Two or more alerts on screen together arrive as **one group**, top right: a card with "N alerts" and a row per alert, newest first. Up to 5 rows show; the rest are counted under "+N more". A row with numbers shows its bar inline.
 
 - **Click a row** to open it in place: the full bar with its scale and the reset time (or the whole alert text). Clicking another row opens that one and closes the first; clicking the open row closes it.
-- **Critical rows are always open.**
+- **Critical rows start open**; a click closes one like any other row, without closing the others.
 - Settings → Alert Style → **Alerts in a group**: **Click to expand** (the default) or **Always expanded**.
 - The group grows downward from a fixed top; pointing at it changes nothing and nothing else on screen moves.
 - The group stays until its last alert's time is up (4 s for a warning, 8 s for a critical alert) and leaves as a whole. Point at it to keep it; it goes no sooner than 2 s after the pointer leaves. **Close All** closes it at once.
