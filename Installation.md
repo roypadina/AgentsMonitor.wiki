@@ -42,7 +42,7 @@ If the app does vanish, only the bundle is lost. Accounts, settings and alert hi
 1. There is **no Dock icon** while it idles. Look for the gauge icon in the menu bar. A **welcome window** opens on first launch (once after updating from an older version too) with an **Open at Login** switch, off until you turn it on. Reopen it from Settings → About → **Welcome Guide…**. If the icon is hidden, open Agents Monitor again from Applications or Raycast: that opens Settings.
 2. Accounts are auto-discovered: `~/.claude` and `~/.claude-*` (with a matching keychain entry), `~/.codex` and `~/.codex-*` (with a readable `auth.json`). See [Accounts](Accounts).
 3. macOS asks for notification permission. Allow it for desktop alerts. ntfy and toast alerts work without it.
-4. Polling starts immediately. Cards fill in as each account's first poll completes.
+4. Polling starts immediately. Accounts fill in as each account's first poll completes.
 5. The **Agents Monitor Guide**, a short tour, opens once after the welcome window. Open it again from the menu-bar icon's right-click menu, About or Settings → General; **Skip** closes it on any page. After an update with new features, a short **What's New** window shows them once. A launch at login opens nothing; the right-click menu marks **What's New in Agents Monitor** as New instead.
 
 ## Build from source

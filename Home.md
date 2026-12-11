@@ -14,7 +14,7 @@ brew install --cask roypadina/tap/agents-monitor
 - **[Anthropic API](Anthropic-API)**: last 30 days of spend per API key in your Claude Console organization, from an Admin API key.
 - **[Alerts](Alerts)**: Mac (desktop + toast) and ntfy alerts per account, the Alerts master and Warning/Critical switches, thresholds, de-dupe and re-arm, OpenRouter spend alerts.
 - **[How it works](How-it-works)**: polling, shared usage cache, usage history and graphs, no token refresh, keychain reads without prompts, OpenRouter.
-- **[Troubleshooting](Troubleshooting)**: row and card messages, logs, expired tokens, 429s.
+- **[Troubleshooting](Troubleshooting)**: row and page messages, logs, expired tokens, 429s.
 - **[FAQ](FAQ)**: safety, privacy, why it is not notarized, common questions.
 - **[Feature requests and contributing](Feature-requests-and-contributing)**: how to ask, supporters first, PR rules.
 
@@ -24,9 +24,9 @@ Per account, straight from the provider's own usage endpoint (the same data behi
 
 - **Session** (5-hour window), **Week**, and model-scoped weekly limits such as **Week · Fable**. Any new limit bucket renders automatically.
 - **Extra-usage spend this month** (Claude accounts only).
-- A **compact popover**: one line per account with up to three meter chips (`5h`, `7d`, `F`), a second line only when something needs attention. Click a row to expand it into the full card.
-- In the card, a progress bar colored by severity (green, orange, red), a pacing tick showing where an even burn rate would put you right now, and a "resets in" countdown.
-- **Usage graphs**: the chart button turns a card over to show each limit over the last 24 hours, 7 days or 30 days, plus a "full in ~Xh at this pace" warning under any limit that will run out before it resets.
+- A **compact popover**: one row per account with three fill pills (`5h`, `7d`, `F`), monochrome below your warning level, orange with a triangle from it, red with a no-entry sign at 100%; an account that needs you shows its status in place of the pills.
+- **A page per account**: click its row, pick it in the menu at the top, or step with ‹ ›. Each limit with a bar, a pacing tick showing where an even burn rate would put you right now, and a "resets in" countdown, plus a "full in ~Xh at this pace" warning under any limit that will run out before it resets.
+- **History**: on each account's page, a graph per limit over the last day, week or month, and the account's **extra usage** as a bar per day or per month.
 - A configurable menu bar label: the worst percent across accounts, per-account values, and a usage dot per account.
 - **OpenRouter keys**: today, week and month spend per key (OpenRouter's UTC calendar), caps, the credit balance, a **More page** inside the popover for long key lists, and **spend alerts**. See [OpenRouter](OpenRouter).
 - **Placement** for every account, key and the balance: Menu Bar and Popover, Popover, More Page or Hidden.
@@ -43,6 +43,6 @@ Requires **macOS 14 Sonoma or later** · Apple Silicon and Intel (universal bina
 
 If Agents Monitor saves you from hitting a usage limit by surprise, you can support its development. It is optional and always appreciated.
 
-Once in a while, Agents Monitor asks too. A small receipt card shows up about 10 seconds after you close the popover on a calm look at your usage, with every account under your warning threshold. It only appears after more than 2,000 usage checks (about 3 weeks), and at most 3 times a year. "Ask me in 2 weeks" snoozes it, and "Nope, don't ask again" keeps it away until the next major version. If an alert fires or an Agents Monitor window opens while the card is still open, it closes and counts as a snooze; one left unanswered for 5 minutes, or when you step away, fades and counts as a snooze too. It never shows next to a limit, an alert or an error, never takes keyboard focus, and its counts stay on your Mac.
+Once in a while, Agents Monitor asks too. A small receipt card shows up about 10 seconds after you close the popover on a calm look at your usage, with every account under your warning threshold. It only appears after more than 2,000 usage checks (about 3 weeks), and at most 3 times a year. "Ask me in 2 weeks" snoozes it, and "Nope, don't ask again" keeps it away until the next major version. If an alert fires or an Agents Monitor window opens while the card is still open, it closes and counts as a snooze; one left unanswered for 5 minutes, or when you step away, fades and counts as a snooze too. It never shows next to a limit, an alert or an error, or on a day one of your accounts spent extra usage, never takes keyboard focus, and its counts stay on your Mac. Tipping from the card, or opening Ko-fi from the app yourself (Settings, About, Welcome, the popover's ⋯ menu), keeps it away for 180 days.
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/roypadina)

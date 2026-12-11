@@ -9,7 +9,7 @@ Any `CLAUDE_CONFIG_DIR` already logged in to Claude Code on this Mac: `~/.claude
 - **Auto-discovery on first launch:** checks `~/.claude`, globs `~/.claude-*`, and adds every directory with a matching keychain entry.
 - **Add one manually:** Settings → Accounts → **+** → **Claude Code Account…** (folder picker).
 - **Naming:** from `oauthAccount.emailAddress` (or `organizationName`) in that profile's `.claude.json`, else the directory name. Rename from Settings → Accounts.
-- **Login email:** that same `oauthAccount.emailAddress` (for `~/.claude`, also looked up in `~/.claude.json`) shows next to the account name in the panel row, the account card and Settings → Accounts whenever the name is something else (after a rename), so you always see which login an account is.
+- **Login email:** that same `oauthAccount.emailAddress` (for `~/.claude`, also looked up in `~/.claude.json`) shows at the top of the account's page in the popover and in Settings → Accounts whenever the name is something else (after a rename), so you always see which login an account is.
 - **Tokens** are read fresh from the keychain on every poll and never refreshed. See [How it works](How-it-works#no-token-refresh-for-local-accounts).
 
 ## Codex accounts
@@ -39,7 +39,7 @@ An account that is not logged in on this Mac, for example on another machine or 
 
 Storage is a login-keychain item (`AgentsMonitor-account-<uuid>`), created through `/usr/bin/security` so updates read it without a prompt, device-only, no iCloud sync. The pasted text is never written to `UserDefaults` and never logged.
 
-**Rotation race:** if Claude Code on the source machine also refreshes that same login, one side's refresh token goes stale. The card then shows **Credentials expired** with a **Paste credentials…** button: paste a fresh copy. Remote accounts work best for machines you are not actively using.
+**Rotation race:** if Claude Code on the source machine also refreshes that same login, one side's refresh token goes stale. The account then shows **Credentials expired** with a **Paste credentials…** button: paste a fresh copy. Remote accounts work best for machines you are not actively using.
 
 ## Profiles that don't use `/login`
 
@@ -76,7 +76,7 @@ A **local** account only works while Claude Code keeps that profile's `/login` l
      security delete-generic-password -s "$S" >/dev/null; rm -rf "$T"; pbcopy </dev/null
      ```
 
-  Don't use this login anywhere else: if another program refreshes it too, one side loses the [rotation race](#remote-accounts-claude-only) and the card asks for fresh credentials.
+  Don't use this login anywhere else: if another program refreshes it too, one side loses the [rotation race](#remote-accounts-claude-only) and the account asks for fresh credentials.
 - **Profiles you log in to with `/login`** need nothing: keep them as local accounts.
 
 ## Per-account settings
@@ -98,4 +98,6 @@ Hidden items are still polled and still alert. Set an account's placement with *
 
 ## In the popover
 
-Each account is one compact row: the name, the login email (local Claude accounts), its provider badge and up to three meter chips (`5h` = Session, `7d` = Week, a model initial such as `F` = Week · Fable, `CR` = Code Review for Codex). A second line appears only when the account needs attention: a login problem, a window at warning or critical, a blocked window, or a "full in ~Xh at this pace" warning. Click a row (or its chevron) to expand it into the full card with bars, the pacing tick, countdowns and graphs; the chevron in the card's header collapses it. With one or two accounts every row starts expanded. Which rows are expanded is remembered until you quit.
+The popover opens on **All accounts**: one row per account with its provider mark, its name, a laptop for a login on this Mac, and three **fill pills** under the heads `5h` (Session), `7d` (Week) and a model initial such as `F` (Week · Fable); `–` when the account has no such limit (Codex). Each pill fills to its percent: monochrome below your warning level, orange with a triangle from it, red with a no-entry sign at 100%. Point at a pill for its reset time. An account that needs you (a login problem, no fresh numbers) shows its status in place of the pills.
+
+Click a row to open that **account's page** in place of the list: its login email and placement, every limit with its bar, pacing tick, reset time and pace (plus "full in ~Xh at this pace" when it will run out first), **History** graphs over a Day, Week or Month, and, for Claude accounts, **extra usage** as a bar per day or per month with the Spend bar. The title at the top is a pop-up menu: **All accounts**, then every account that is not hidden with its fullest limit or its status, the open one checked. **‹ ›** step through the accounts (from All, ‹ is the last and › the first). The open page and its History span are kept when you close and reopen the popover.

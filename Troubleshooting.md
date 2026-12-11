@@ -1,10 +1,10 @@
 # Troubleshooting
 
-## What the card says
+## What the popover says
 
-A compact row shows the short form of these on its second line; the full text is in its tooltip and in the expanded card.
+An account's row shows the short form of these in place of its pills; the full text is in its tooltip and on the account's page.
 
-| Card shows | Meaning | Fix |
+| It shows | Meaning | Fix |
 |---|---|---|
 | **Waiting for first refresh…** | No poll has completed yet. | Wait, or click **Refresh**. |
 | **Not logged in** | No matching keychain entry for that config dir. | Run `claude` and `/login` for that profile, or remove the account. |
@@ -18,7 +18,7 @@ A compact row shows the short form of these on its second line; the full text is
 | **OpenRouter · management key expired** / **That's not a management key** | OpenRouter refused the management key (401), or it is a regular API key (403). | Create a management key on openrouter.ai and paste it in Settings → OpenRouter → **Connect**. |
 | **Key rejected — paste a new one in Settings** (under a pasted key) | OpenRouter refused that pasted key; it was deleted or revoked. | Remove it in Settings → OpenRouter and add the new key with **Add Key…**. |
 | **Can't reach OpenRouter: timed out** (with **Try Again**) | OpenRouter could not be reached; the summary keeps the last numbers and says how old they are. | Check your network, or click **Try Again**. |
-| Any error line under the bars, ending **· numbers from 12 hours ago** | The last poll failed, so the card keeps the last known numbers (also across a relaunch) and says how old they are. The orange triangle in the header marks them. | Read the error text; the numbers update on the next good poll. |
+| Any error line under the bars, ending **· numbers from 12 hours ago** | The last poll failed, so the account keeps the last known numbers (also across a relaunch) and says how old they are. The orange triangle marks them. | Read the error text; the numbers update on the next good poll. |
 
 ## An account is missing
 

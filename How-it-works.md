@@ -53,9 +53,9 @@ The tick on each bar marks where you would be if you burned the limit evenly acr
 
 ## Usage history and graphs
 
-Every successful poll appends one line per account to `~/Library/Application Support/AgentsMonitor/history.jsonl`: the time, the account id, each limit's percent keyed by its label (`Session`, `Week`, `Week · Fable`, ...), each limit's reset time and the spend so far. After a relaunch, the newest line (or the newer response cache) fills an account's card until a poll succeeds, minus any window that has reset since. At most one line per account every 2 minutes, whatever the poll interval. Lines older than 90 days are dropped at launch; the last 30 days are kept in memory for the graphs.
+Every successful poll appends one line per account to `~/Library/Application Support/AgentsMonitor/history.jsonl`: the time, the account id, each limit's percent keyed by its label (`Session`, `Week`, `Week · Fable`, ...), each limit's reset time and the spend so far. After a relaunch, the newest line (or the newer response cache) fills an account's row and page until a poll succeeds, minus any window that has reset since. At most one line per account every 2 minutes, whatever the poll interval. Lines older than 90 days are dropped at launch; the last 30 days are kept in memory for the graphs.
 
-The graph side of a card draws those samples in the bar's color. The "full in ~Xh at this pace" warning takes the rise over the last fifth of the window (one hour of a session, about 33 hours of a week), counting only samples since the window last reset, and shows only when that pace runs the limit out before it resets.
+An account's page draws those samples as one History graph per limit (Day, Week or Month), and works out its extra usage per day or per month from the spend in them (a day is the rise over the sample before it; a month's bar is the highest total seen in it). The "full in ~Xh at this pace" warning takes the rise over the last fifth of the window (one hour of a session, about 33 hours of a week), counting only samples since the window last reset, and shows only when that pace runs the limit out before it resets.
 
 ## Why self-signed
 
