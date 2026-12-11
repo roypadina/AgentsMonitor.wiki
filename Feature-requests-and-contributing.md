@@ -2,7 +2,11 @@
 
 Agents Monitor is built by one person, in the evenings, and shaped by what people ask for. Here is how to ask, and how to help.
 
-## Request a feature
+## From the app (quickest)
+
+Right-click the menu-bar icon (or open ⋯ in the popover) and pick **Report a Bug…** or **Request a Feature…**. Write it in the app and it becomes a public GitHub issue, no GitHub account needed. You choose whether to include the app and Mac details (versions, number of accounts, alerts on or off). Now and then, after a calm look at the popover, a small card asks the same; **Don't Ask Again** stops it for good.
+
+## Request a feature on GitHub
 
 1. Search the [open requests](https://github.com/roypadina/AgentsMonitor/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement) first. If your idea is there, add a 👍 and a comment with your use case.
 2. Otherwise [open a feature request](https://github.com/roypadina/AgentsMonitor/issues/new?template=feature_request.yml). Say what you're trying to do and where Agents Monitor gets in the way; that matters more than the exact feature.

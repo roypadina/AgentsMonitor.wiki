@@ -5,7 +5,7 @@
 It reads another app's keychain item and calls undocumented endpoints, so the questions are fair.
 
 - Open source (MIT): every line is in the repo.
-- The only network calls are to the providers' usage endpoints, `openrouter.ai` for the OpenRouter keys you add, the Anthropic Admin API (`api.anthropic.com`) when you connect an Admin key, your own ntfy server, if configured, and a daily update check that downloads the release feed from github.com. No analytics, no telemetry.
+- The only network calls are to the providers' usage endpoints, `openrouter.ai` for the OpenRouter keys you add, the Anthropic Admin API (`api.anthropic.com`) when you connect an Admin key, your own ntfy server, if configured, a daily update check that downloads the release feed from github.com, and, in release builds, one anonymous usage report a day (off in Settings › General › Usage Data) plus the bug reports and feature requests you send. See [Privacy](Privacy).
 - It never refreshes a local account's token. See [How it works](How-it-works#no-token-refresh-for-local-accounts).
 - Remote credentials, OpenRouter keys and the Anthropic Admin API key are stored in device-only keychain items, never in `UserDefaults`, never logged.
 - Releases are self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway); the app is not sandboxed. See [Installation](Installation#quarantine-and-gatekeeper).
