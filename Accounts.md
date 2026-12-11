@@ -22,7 +22,7 @@ Any `CODEX_HOME` signed in to Codex with a ChatGPT account: `~/.codex` by defaul
 - **Naming:** the signed-in address from the stored `id_token`, else the directory name.
 - **Credentials come from the `auth.json` file, not the keychain.** Never refreshed by the app.
 - **Shown:** Session and Week, plus the code-review cap if your plan reports one. No spend row, because the Codex payload reports a remaining credit balance rather than an amount spent.
-- Codex sends no severity per window, so green/orange/red is applied locally at the same cutoffs Anthropic returns.
+- Codex sends no severity per window, so the warning and critical grading (orange, then red; monochrome below it) is applied locally at the same cutoffs Anthropic returns.
 
 ## Remote accounts (Claude only)
 

@@ -13,8 +13,8 @@ Rename a key by clicking its name in the Settings list (an empty name goes back 
 
 ## What a key shows
 
-- **Name, masked key, then Today · Week · Month** in dollars. These are OpenRouter's own UTC calendar windows (weeks start Monday), the same numbers as its dashboard.
-- A key with a **cap** gets a second line: a bar and **$12.00 of $20.00 · resets daily in 4h 12m**.
+- **Name, the end of the key (`…c3f`), then Today · Week · Month** in dollars. These are OpenRouter's own UTC calendar windows (weeks start Monday), the same numbers as its dashboard.
+- A key with a **cap** gets a second line: a bar and **$12.00 of $20.00 · resets daily in 4h 12m** (past a day, `20d 9h`).
 - A key whose check failed shows the error on its second line instead.
 
 ## Where keys show
