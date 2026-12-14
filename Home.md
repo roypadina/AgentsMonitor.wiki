@@ -24,7 +24,7 @@ Per account, straight from the provider's own usage endpoint (the same data behi
 
 - **Session** (5-hour window), **Week**, and model-scoped weekly limits such as **Week · Fable**. Any new limit bucket renders automatically.
 - **Extra-usage spend this month** (Claude accounts only).
-- A **compact popover**: one row per account with three fill pills (`5h`, `7d`, `F`), monochrome below your warning level, orange with a triangle from it, red with a no-entry sign at 100%; an account that needs you shows its status in place of the pills.
+- A **compact popover**: one row per account with three fill pills (`5h`, `7d`, `F`), monochrome below your warning level, orange with a triangle from it, red with a no-entry sign at 100%, each with its reset time under it; an account that needs you shows its status in place of the pills.
 - **A page per account**: click its row, pick it in the menu at the top, or step with ‹ ›. Each limit with a bar, a pacing tick showing where an even burn rate would put you right now, and a "resets in" countdown, plus a "full in ~Xh at this pace" warning under any limit that will run out before it resets.
 - **History**: on each account's page, a graph per limit over the last day, week or month, and the account's **extra usage** as a bar per day or per month.
 - A configurable menu bar label: the worst percent across accounts, per-account values, and a usage dot per account.
