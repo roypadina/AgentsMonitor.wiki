@@ -23,7 +23,7 @@ Every key and the balance has a placement, like the accounts: **Menu Bar and Pop
 
 - **Popover:** the **OpenRouter** row at the bottom of the popover reads **OpenRouter** balance $42.17 · $3.20 today · 14 keys ›, with the keys you pinned to the popover below it. Key rows show the end of the key (`…c3f`) after the name.
 - **More page:** click the OpenRouter row to open it, in the same popover. It shows the balance and today's total, every key that is not hidden, and the accounts placed on More Page (click one for its page). Each key's ⋯ menu changes its placement on the spot. With more than eight keys a filter field appears. **Back** (**⌘[**) returns to the main page; **Settings…** opens Settings → OpenRouter. When OpenRouter cannot be reached, the summary line keeps the last numbers, says how old they are, and offers **Try Again**.
-- **Menu bar:** a key placed in the menu bar shows as `o` plus the digits in its name (`o1`, `o2`, … when two would clash). Its text is a percent when the key has a cap or a spend rule (and **Show percent** is on), otherwise today's spend (`$3.20`). Its dot is the cap used, else the highest spend rule's progress (spent ÷ threshold), else no dot. The balance shows as plain text (`$42`), never with a dot.
+- **Menu bar:** a key placed in the menu bar shows as `o` plus the digits in its name (`o1`, `o2`, … when two would clash). It follows the menu bar's number as text: a percent when the key has a cap or a spend rule, otherwise today's spend (`$3.20`); a single key with no account in the menu bar drops its tag. Keys have no mark (since 1.23). The balance shows as plain text (`$42`).
 - **Hidden** keys are still polled and still alert; the More page footer counts them.
 
 ## Spend alerts

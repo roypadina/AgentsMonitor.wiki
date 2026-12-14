@@ -24,10 +24,11 @@ Per account, straight from the provider's own usage endpoint (the same data behi
 
 - **Session** (5-hour window), **Week**, and model-scoped weekly limits such as **Week · Fable**. Any new limit bucket renders automatically.
 - **Extra-usage spend this month** (Claude accounts only).
-- A **compact popover**: one row per account with three fill pills (`5h`, `7d`, `F`), monochrome below your warning level, orange with a triangle from it, red with a no-entry sign at 100%, each with its reset time under it; an account that needs you shows its status in place of the pills.
-- **A page per account**: click its row, pick it in the menu at the top, or step with ‹ ›. Each limit with a bar, a pacing tick showing where an even burn rate would put you right now, and a "resets in" countdown, plus a "full in ~Xh at this pace" warning under any limit that will run out before it resets.
-- **History**: on each account's page, a graph per limit over the last day, week or month, and the account's **extra usage** as a bar per day or per month.
-- A configurable menu bar label: the worst percent across accounts, per-account values, and a usage dot per account.
+- **A card per account** in the popover: three small bars (`5h`, `7d`, `F`), grey below your warning level, orange from it, red at the limit, each with its reset time under it; an account that needs you shows its status in place of the bars.
+- **Details in the card**: click a card to open it in place. Each limit with a bar, a pacing tick showing where an even burn rate would put you right now, and a "resets in" countdown with the date, plus a "full in ~Xh at this pace" warning under any limit that will run out before it resets.
+- **History**: in an open card, a graph per limit over the last day, week or month, and the account's **extra usage** as a bar per day or per month.
+- **Menu bar**: one mark per account (a small bar that fills, green, orange, red) and one number, by default the account with the most room.
+- **Settings → Appearance**: set how the menu bar and the popover look — the number's account, marks, card sizes, bars, reset times, warning level and what an open card shows.
 - **OpenRouter keys**: today, week and month spend per key (OpenRouter's UTC calendar), caps, the credit balance, a **More page** inside the popover for long key lists, and **spend alerts**. See [OpenRouter](OpenRouter).
 - **Placement** for every account, key and the balance: Menu Bar and Popover, Popover, More Page or Hidden.
 

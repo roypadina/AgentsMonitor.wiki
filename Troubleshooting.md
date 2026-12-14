@@ -2,7 +2,7 @@
 
 ## What the popover says
 
-An account's row shows the short form of these in place of its pills; the full text is in its tooltip and on the account's page.
+An account's card shows these in place of its bars; an open card shows the full text.
 
 | It shows | Meaning | Fix |
 |---|---|---|
@@ -18,7 +18,7 @@ An account's row shows the short form of these in place of its pills; the full t
 | **OpenRouter · management key expired** / **That's not a management key** | OpenRouter refused the management key (401), or it is a regular API key (403). | Create a management key on openrouter.ai and paste it in Settings → OpenRouter → **Connect**. |
 | **Key rejected — paste a new one in Settings** (under a pasted key) | OpenRouter refused that pasted key; it was deleted or revoked. | Remove it in Settings → OpenRouter and add the new key with **Add Key…**. |
 | **Can't reach OpenRouter: timed out** (with **Try Again**) | OpenRouter could not be reached; the summary keeps the last numbers and says how old they are. | Check your network, or click **Try Again**. |
-| **Last known · 2h 10m** on the row, **Showing the last known numbers · 2h 10m old** on the account's page (OpenRouter: an error line ending **· numbers from 12 hours ago**) | The last poll failed, so the account keeps the last known numbers (also across a relaunch) and says how old they are. | Point at the line for the error text; the numbers update on the next good poll. |
+| **Last known numbers · 2h 10m old** under the card's bars (its open card says why) (OpenRouter: an error line ending **· numbers from 12 hours ago**) | The last poll failed, so the account keeps the last known numbers (also across a relaunch) and says how old they are. | Point at the line for the error text; the numbers update on the next good poll. |
 
 ## An account is missing
 
