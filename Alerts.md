@@ -47,7 +47,7 @@ Two or more alerts on screen together arrive as **one group**, top right: a card
 - **Critical rows start open**; a click closes one like any other row, without closing the others.
 - Settings → Alert Style → **Alerts in a group**: **Click to expand** (the default) or **Always expanded**.
 - The group grows downward from a fixed top; pointing at it changes nothing and nothing else on screen moves.
-- The group stays until its last alert's time is up (4 s for a warning, 8 s for a critical alert) and leaves as a whole. Point at it to keep it; it goes no sooner than 2 s after the pointer leaves. **Close All** closes it at once.
+- The group stays until its last alert's time is up (4 s for a warning, 8 s for a critical alert) and leaves as a whole. Point at it to keep it; it goes no sooner than 2 s after the pointer leaves. **Dismiss All** clears it at once, including alerts behind "+N more"; each row also has its own X.
 
 A single alert still shows on its own, in the style picked for its case.
 
