@@ -89,4 +89,4 @@ Alert texts look like **OpenRouter — prod-agent** / "$5.20 spent in the last h
 
 ## Login problems
 
-Login problems never send an alert. A **local account** whose token is rejected (401), or a **remote account** whose refresh failed, shows **Login token expired** or **Credentials expired** on its row and its page in the popover; see [Troubleshooting](Troubleshooting). A single 401 is usually Claude Code rotating its own token mid-poll, so the app waits 2 seconds, re-reads the token and, if it changed, retries once before showing the problem.
+Login problems never send an alert. A **Claude Code login** or Codex account whose token is rejected (401) shows **Login token expired**, and an **own login** whose refresh failed shows **Credentials expired**, on its card in the popover (Claude accounts with **Sign in again…**); see [Troubleshooting](Troubleshooting). A single 401 is usually Claude Code rotating its own token mid-poll, so the app waits 2 seconds, re-reads the token and, if it changed, retries once before showing the problem.

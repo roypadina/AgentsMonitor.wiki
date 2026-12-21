@@ -5,6 +5,7 @@
 - [Accounts](Accounts)
 - [OpenRouter](OpenRouter)
 - [Anthropic API](Anthropic-API)
+- [API keys and totals](API-Keys)
 - [Alerts](Alerts)
 - [How it works](How-it-works)
 - [Troubleshooting](Troubleshooting)

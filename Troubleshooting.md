@@ -7,11 +7,11 @@ An account's card shows these in place of its bars; an open card shows the full 
 | It shows | Meaning | Fix |
 |---|---|---|
 | **Waiting for first refresh…** | No poll has completed yet. | Wait, or click **Refresh**. |
-| **Not logged in** | No matching keychain entry for that config dir. | Run `claude` and `/login` for that profile, or remove the account. |
+| **Not logged in** | No Claude login in the keychain for that config dir. | Click **Sign in again…**, or run `claude` and `/login` for that profile, or remove the account. |
 | **Keychain access denied** | A real keychain consent failure. Cached negatively for 30 minutes. | Usually clears itself. If not, check Keychain Access for a `Claude Code-credentials…` item with a broken access list. |
-| **Login token expired, open a Claude Code session for this profile** | Local Claude account, a 401 that a token re-read and retry did not clear. | Run `claude` with that `CLAUDE_CONFIG_DIR` and let it refresh. `/login` only if that does not help. If that profile runs on a `setup-token`, an API key or a gateway rather than `/login`, see [Profiles that don't use /login](Accounts#profiles-that-dont-use-login). |
+| **Login token expired, open a Claude Code session for this profile** | Claude Code login account, a 401 that a token re-read and retry did not clear. | Run `claude` with that `CLAUDE_CONFIG_DIR` and let it refresh. `/login` only if that does not help. If that profile runs on a `setup-token`, an API key or a gateway rather than `/login`, click **Sign in again…**; see [Profiles that don't use /login](Accounts#profiles-that-dont-use-login). |
 | **Login token expired, run codex in this profile** | Codex account, a 401 that a token re-read and retry did not clear. | Run `codex` with that `CODEX_HOME`. `codex login` only if that does not help. |
-| **Credentials expired** (remote, with **Paste credentials…**) | The refresh failed, often the rotation race. | Paste a fresh JSON from the source machine. See [Accounts](Accounts#remote-accounts-claude-only). |
+| **Credentials expired** (own login, with **Sign in again…**) | The refresh failed; for a pasted login often the rotation race. | Click **Sign in again…** and sign in in the browser, or paste a fresh copy from the source machine. See [Accounts](Accounts#own-login-accounts-claude-only). |
 | **Rate limited until HH:MM** | The usage endpoint returned 429. Backoff is 3 → 6 → 12 → 15 minutes, reset by any success. | Nothing to do. If every account stays limited beyond ~15 minutes, make sure no other heavy poller uses the same token. |
 | **Can't reach Anthropic: timed out** (or OpenAI; also *no internet connection*, *server not found*, *connection lost*) | The usage endpoint could not be reached. | Check your network or VPN. The next poll retries by itself. |
 | **Anthropic's servers are having problems** / **didn't accept the usage check** | The endpoint answered with an error. | Nothing to do; it usually clears on a later poll. |
@@ -22,7 +22,7 @@ An account's card shows these in place of its bars; an open card shows the full 
 
 ## An account is missing
 
-Discovery only adds a directory with usable credentials: a keychain entry for Claude, a readable ChatGPT token in `auth.json` for Codex (API-key-only logins are skipped). Add other locations with **+** → **Claude Code Account…** or **Codex Account…** in Settings → Accounts.
+Discovery only adds a directory with usable credentials: a keychain entry for Claude, a readable ChatGPT token in `auth.json` for Codex (API-key-only logins are skipped). Add other locations with **+** → **Claude Account…** or **Codex Account…** in Settings → Accounts.
 
 ## No alerts at all
 

@@ -9,9 +9,10 @@ brew install --cask roypadina/tap/agents-monitor
 ## Pages
 
 - **[Installation](Installation)**: Homebrew, release zip, quarantine and Gatekeeper, build from source, update, uninstall.
-- **[Accounts](Accounts)**: local Claude Code and Codex accounts, remote accounts, config dirs, naming, placement.
-- **[OpenRouter](OpenRouter)**: management key and pasted keys, the More page, spend alerts.
+- **[Accounts](Accounts)**: Claude Code and Codex logins on this Mac, own logins (sign in from the app), config dirs, naming, placement.
+- **[OpenRouter](OpenRouter)**: management key and pasted keys, spend alerts.
 - **[Anthropic API](Anthropic-API)**: last 30 days of spend per API key in your Claude Console organization, from an Admin API key.
+- **[API keys and totals](API-Keys)**: which keys show and count, custom totals across both providers.
 - **[Alerts](Alerts)**: Mac (desktop + toast) and ntfy alerts per account, the Alerts master and Warning/Critical switches, thresholds, de-dupe and re-arm, OpenRouter spend alerts.
 - **[How it works](How-it-works)**: polling, shared usage cache, usage history and graphs, no token refresh, keychain reads without prompts, OpenRouter.
 - **[Troubleshooting](Troubleshooting)**: row and page messages, logs, expired tokens, 429s.
@@ -29,8 +30,9 @@ Per account, straight from the provider's own usage endpoint (the same data behi
 - **History**: in an open card, a graph per limit over the last day, week or month, and the account's **extra usage** as a bar per day or per month.
 - **Menu bar**: one mark per account (a small bar that fills, green, orange, red) and one number, by default the account with the most room.
 - **Settings → Appearance**: set how the menu bar and the popover look — the number's account, marks, card sizes, bars, reset times, warning level and what an open card shows.
-- **OpenRouter keys**: today, week and month spend per key (OpenRouter's UTC calendar), caps, the credit balance, a **More page** inside the popover for long key lists, and **spend alerts**. See [OpenRouter](OpenRouter).
-- **Placement** for every account, key and the balance: Menu Bar and Popover, Popover, More Page or Hidden.
+- **OpenRouter keys**: today, week and month spend per key (OpenRouter's UTC calendar), caps, the credit balance, a section that expands in place, and **spend alerts**. See [OpenRouter](OpenRouter).
+- **Key switches and custom totals**: hide a key, leave it out of the Total, or add up the keys you pick from both providers. See [API keys and totals](API-Keys).
+- **Placement** for every account and the balance: Menu Bar and Popover, Popover, More Page or Hidden.
 
 Requires **macOS 14 Sonoma or later** · Apple Silicon and Intel (universal binary). No Dock icon while it idles in the menu bar, no third-party dependencies.
 

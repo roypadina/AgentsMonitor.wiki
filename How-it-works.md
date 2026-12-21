@@ -31,7 +31,7 @@ It holds the last raw response, its fetch time, and a `throttled_until` time. A 
 
 Claude Code and Codex own the refresh token of a local login. Both rotate it on use, so if Agents Monitor spent it, the CLI's next refresh would fail with `invalid_grant` and force you to log in again. A monitoring tool must not log you out of your own CLI, so for **local Claude and Codex accounts the app only reads the access token, fresh on every poll, and never refreshes it**. Using the CLI occasionally keeps the token fresh on its own.
 
-Only **remote accounts**, whose credentials the app owns entirely, are refreshed by Agents Monitor.
+Only **own-login accounts**, whose login the app owns entirely, are refreshed by Agents Monitor.
 
 ## Keychain reads without prompts
 
@@ -39,7 +39,7 @@ A self-signed app reading another app's keychain item normally blocks on a passw
 
 - turns keychain user interaction off, so a consent request becomes a clean failure instead of a dialog;
 - on that failure, falls back to Apple-signed `/usr/bin/security find-generic-password`, which passes the item's access check silently, with a 5-second watchdog;
-- saves its own items (remote accounts, OpenRouter keys, the Anthropic Admin API key, ntfy access token and fallback URL) with `/usr/bin/security add-generic-password`. An item the app created itself would be tied to that exact build, so every update would ask for the login password. Like Claude Code's own credentials, these items are readable through `/usr/bin/security` by any process running as you.
+- saves its own items (own logins, OpenRouter keys, the Anthropic Admin API key, ntfy access token and fallback URL) with `/usr/bin/security add-generic-password`. An item the app created itself would be tied to that exact build, so every update would ask for the login password. Like Claude Code's own credentials, these items are readable through `/usr/bin/security` by any process running as you.
 
 Result: no keychain password prompt, it survives rebuilds, and it works headless. Codex keeps credentials in `auth.json`, so that path needs none of this.
 

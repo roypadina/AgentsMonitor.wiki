@@ -6,8 +6,8 @@ Agents Monitor can watch any number of [OpenRouter](https://openrouter.ai) API k
 
 There are two ways to add keys, and you can use both.
 
-- **Management key** (Settings → OpenRouter → **Connect**). Create one on openrouter.ai under Keys → Management keys. Agents Monitor checks it once, then lists every key in your workspace and the credit balance. New keys appear on their own (on the More page); a key you delete or disable on OpenRouter leaves the app. A regular API key pasted here is refused with "That's a regular API key, not a management key."
-- **Pasted keys** (Settings → OpenRouter → **Add Key…**). Paste one regular API key and an optional nickname. Agents Monitor checks it once and then reads that key's own usage. Use this for keys outside your workspace, or without a management key. A pasted key can be removed (the trash button asks once); a managed key cannot, so set it to **Hidden** instead.
+- **Management key** (Settings → OpenRouter → **Connect**). Create one on openrouter.ai under Keys → Management keys. Agents Monitor checks it once, then lists every key in your workspace and the credit balance. New keys appear on their own (in the expanded OpenRouter section); a key you delete or disable on OpenRouter leaves the app. A regular API key pasted here is refused with "That's a regular API key, not a management key."
+- **Pasted keys** (Settings → OpenRouter → **Add Key…**). Paste one regular API key and an optional nickname. Agents Monitor checks it once and then reads that key's own usage. Use this for keys outside your workspace, or without a management key. A pasted key can be removed (the trash button asks once); a managed key cannot, so untick **Show** in Settings → API Keys instead.
 
 Rename a key by clicking its name in the Settings list (an empty name goes back to OpenRouter's name). Drag a key, or right-click it, to reorder: that is the order in the popover. Keys are never shown in full; the app shows OpenRouter's own masked form, such as `sk-or-…c3f`.
 
@@ -19,12 +19,11 @@ Rename a key by clicking its name in the Settings list (an empty name goes back 
 
 ## Where keys show
 
-Every key and the balance has a placement, like the accounts: **Menu Bar and Popover**, **Popover**, **More Page** or **Hidden**. See [Accounts](Accounts#placement). Keys found through a management key start on the More page.
+Which keys show is set in **Settings → API Keys**, or by right-clicking a key in the popover. See [API keys and totals](API-Keys).
 
-- **Popover:** the **OpenRouter** row at the bottom of the popover reads **OpenRouter** balance $42.17 · $3.20 today · 14 keys ›, with the keys you pinned to the popover below it. Key rows show the end of the key (`…c3f`) after the name.
-- **More page:** click the OpenRouter row to open it, in the same popover. It shows the balance and today's total, every key that is not hidden, and the accounts placed on More Page (click one to open its card in place). Each key's ⋯ menu changes its placement on the spot. Click an API key (in the Anthropic API section, or an OpenRouter key on the popover or the More page) to open it in place into a card: its spend per day for the last 30 days as a graph and the model split. For a pasted OpenRouter key that has no per-day data, the card says what is missing. One key card is open at a time, and it closes when the popover hides. With more than eight keys a filter field appears. **Back** (**⌘[**) returns to the main page; **Settings…** opens Settings → OpenRouter. When OpenRouter cannot be reached, the summary line keeps the last numbers, says how old they are, and offers **Try Again**.
+- **Popover:** the **OpenRouter** section starts collapsed: a header such as **OpenRouter** balance $42.17 · 14 keys, the keys marked Show when collapsed, "N more" and the **Total**. Click the header to expand it in place to every key that is not hidden. Key rows show the end of the key (`…c3f`) after the name. Click a key to open it in place into a card: its spend per day for the last 30 days as a graph and the model split. For a pasted key that has no per-day data, the card says what is missing. One key card is open at a time, and it closes when the popover hides. When OpenRouter cannot be reached, the section keeps the last numbers, says how old they are, and offers **Try Again**.
 - **Menu bar:** a key placed in the menu bar shows as `o` plus the digits in its name (`o1`, `o2`, … when two would clash). It follows the menu bar's number as text: a percent when the key has a cap or a spend rule, otherwise today's spend (`$3.20`); a single key with no account in the menu bar drops its tag. Keys have no mark (since 1.23). The balance shows as plain text (`$42`).
-- **Hidden** keys are still polled and still alert; the More page footer counts them.
+- **Hidden** keys are still polled and still alert, and count in the Total where **In Total** is on. The section says how many are hidden.
 
 ## Spend alerts
 

@@ -75,7 +75,7 @@ rm -rf ~/Library/Application\ Support/AgentsMonitor   # optional: usage history 
 
 Also remove it from **System Settings → General → Login Items** if you enabled Open at Login.
 
-Remote accounts keep credentials in keychain items named `AgentsMonitor-account-<uuid>`, which `defaults delete` does not remove:
+Own-login accounts keep their login in keychain items named `AgentsMonitor-account-<uuid>`. Removing the account in Settings deletes its item; `defaults delete` does not:
 
 ```bash
 security delete-generic-password -s "AgentsMonitor-account-<uuid>"

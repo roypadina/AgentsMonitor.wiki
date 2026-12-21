@@ -6,13 +6,13 @@ It reads another app's keychain item and calls undocumented endpoints, so the qu
 
 - Open source (MIT): every line is in the repo.
 - The only network calls are to the providers' usage endpoints, `openrouter.ai` for the OpenRouter keys you add, the Anthropic Admin API (`api.anthropic.com`) when you connect an Admin key, your own ntfy server, if configured, a daily update check that downloads the release feed from github.com, and, in release builds, one anonymous usage report a day (off in Settings › General › Usage Data) plus the bug reports and feature requests you send. See [Privacy](Privacy).
-- It never refreshes a local account's token. See [How it works](How-it-works#no-token-refresh-for-local-accounts).
-- Remote credentials, OpenRouter keys and the Anthropic Admin API key are stored in device-only keychain items, never in `UserDefaults`, never logged.
+- It never refreshes a Claude Code or Codex login. See [How it works](How-it-works#no-token-refresh-for-local-accounts).
+- Own logins, OpenRouter keys and the Anthropic Admin API key are stored in device-only keychain items, never in `UserDefaults`, never logged.
 - Releases are self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway); the app is not sandboxed. See [Installation](Installation#quarantine-and-gatekeeper).
 
 ## Which providers are supported?
 
-Claude Code (local and remote accounts) and Codex (local ChatGPT-login accounts). See [Accounts](Accounts). Since 1.8.0 it also watches the spend of OpenRouter API keys. See [OpenRouter](OpenRouter).
+Claude Code (Claude Code logins and own logins) and Codex (local ChatGPT-login accounts). See [Accounts](Accounts). Since 1.8.0 it also watches the spend of OpenRouter API keys. See [OpenRouter](OpenRouter).
 
 ## Why does an OpenRouter key's "today" not match my day?
 
@@ -20,7 +20,7 @@ Today, this week and this month are OpenRouter's own UTC calendar windows, the s
 
 ## How do I keep a long list of accounts or keys out of the way?
 
-Set their placement to **More Page** (or **Hidden**). The popover keeps one row that opens the More page. See [Accounts](Accounts#placement).
+Accounts: set **Show in** to **More Page** (or **Hidden**); the popover keeps one row that opens the More page. See [Accounts](Accounts#placement). API keys: their sections start collapsed; untick **Show** in Settings → API Keys to hide a key. See [API keys and totals](API-Keys).
 
 ## Why is there no Codex spend row?
 
@@ -36,7 +36,7 @@ Weekly `resets_at` is the server's own rolling-window estimate.
 
 ## Can I poll faster than every 180 seconds?
 
-Settings offers shorter intervals, but local Claude accounts share a usage cache that reuses a response younger than 180 seconds, and the endpoint rate-limits aggressively. See [How it works](How-it-works#shared-usage-cache).
+Settings offers shorter intervals, but Claude Code login accounts share a usage cache that reuses a response younger than 180 seconds, and the endpoint rate-limits aggressively. See [How it works](How-it-works#shared-usage-cache).
 
 ## Will it alert on every poll?
 
