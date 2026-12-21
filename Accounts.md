@@ -77,7 +77,7 @@ Every account and the OpenRouter balance has a placement. Each level includes th
 | **Menu Bar and Popover** | yes | yes | yes |
 | **Popover** | no | yes | yes |
 | **More Page** | no | no | yes |
-| **Hidden** | no | no | no (counted in the More page footer) |
+| **Hidden** | no | no | no |
 
 Hidden items are still polled and still alert. Set an account's placement with **Show in** in Settings → Accounts. API keys have their own switches: see [API keys and totals](API-Keys). Accounts start in the menu bar. With at least one account on the More page, a **More** row at the bottom of the popover opens it.
 
